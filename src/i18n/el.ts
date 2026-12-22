@@ -18,6 +18,9 @@ export const el = {
   'records.save': 'Αποθήκευση',
   'records.empty': 'Δεν υπάρχουν εγγραφές ακόμη.',
   'records.date': 'Ημερομηνία',
+  'records.newHarvest': 'Νέος τρύγος',
+  'records.editHarvest': 'Επεξεργασία τρύγου',
+  'records.kilograms': 'Κιλά',
 
   'inspection.populationFrames': 'Πλαίσια πληθυσμού',
   'inspection.broodFrames': 'Πλαίσια γόνου',

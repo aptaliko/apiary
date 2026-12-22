@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HiveTabs } from '@/components/hives/hive-tabs';
+import { HarvestsTab } from '@/components/records/harvests-tab';
 import { InspectionsTab } from '@/components/records/inspections-tab';
 import { t } from '@/i18n';
 import { getHive } from '@/domain/hives';
@@ -29,7 +30,7 @@ export default async function HivePage({
       </Link>
       <h1 className="mb-4 text-2xl font-bold">{hive.name}</h1>
       <HiveTabs hiveId={hive.id} active={active} />
-      {active === 'inspections' ? <InspectionsTab hiveId={hive.id} /> : <p className="text-lg">{t('records.empty')}</p>}
+      {active === 'inspections' ? <InspectionsTab hiveId={hive.id} /> : <HarvestsTab hiveId={hive.id} />}
     </>
   );
 }
