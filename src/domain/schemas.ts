@@ -1,0 +1,64 @@
+import { z } from 'zod';
+import type { MessageKey } from '@/i18n';
+import { ValidationError } from '@/domain/errors';
+
+// Each rule names the Greek message key it fails with (zod's `error` option), so the first
+// failing field can be reported with the right text.
+
+export const hiveNameSchema = z
+  .string({ error: 'validation.required' })
+  .trim()
+  .min(1, { error: 'validation.hiveNameLength' })
+  .max(40, { error: 'validation.hiveNameLength' });
+
+const isoDate = z
+  .string({ error: 'validation.dateInvalid' })
+  .regex(/^\d{4}-\d{2}-\d{2}$/, { error: 'validation.dateInvalid' })
+  .refine(isRealDate, { error: 'validation.dateInvalid' });
+
+// A count shown as a button from 0 to 20. Whole numbers only.
+const count = z
+  .number({ error: 'validation.required' })
+  .int({ error: 'validation.numberRange' })
+  .min(0, { error: 'validation.numberRange' })
+  .max(20, { error: 'validation.numberRange' });
+
+export const inspectionInputSchema = z.object({
+  inspectedOn: isoDate,
+  populationFrames: count,
+  broodFrames: count,
+  foodSupply: count,
+  emptyFrames: count,
+  queenAge: count,
+});
+
+export const harvestInputSchema = z.object({
+  harvestedOn: isoDate,
+  kilograms: z
+    .number({ error: 'validation.required' })
+    .int({ error: 'validation.kilogramsRange' })
+    .min(0, { error: 'validation.kilogramsRange' })
+    .max(200, { error: 'validation.kilogramsRange' }),
+});
+
+export type InspectionInput = z.infer<typeof inspectionInputSchema>;
+export type HarvestInput = z.infer<typeof harvestInputSchema>;
+
+// Parses `input` with `schema`, or throws a ValidationError for the first failing field.
+// `field` names the field when the input is a bare value rather than an object.
+export function parseOrThrow<S extends z.ZodType>(schema: S, input: unknown, field = 'input'): z.output<S> {
+  const result = schema.safeParse(input);
+  if (result.success) return result.data;
+  const issue = result.error.issues[0];
+  const failing = String(issue.path[0] ?? field);
+  const key = issue.message as MessageKey;
+  const vars = key === 'validation.numberRange' ? { min: 0, max: 20 } : undefined;
+  throw new ValidationError(failing, key, vars);
+}
+
+// True for a calendar date that exists (2026-02-30 does not).
+function isRealDate(value: string): boolean {
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
