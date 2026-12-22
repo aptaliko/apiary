@@ -1,0 +1,33 @@
+/*
+ * Single source of colour, radius and font for Reforme (spec section 18).
+ * Palette taken from the REFORMe logo and gym photos: the logo's charcoal is
+ * the background, its yellow is the accent, white is the text. Nothing else
+ * in the repository may contain a raw hex colour
+ * (test: tests/design/no-raw-hex.test.ts).
+ *
+ * Tailwind v4 emits these as custom properties on :root and generates the
+ * utilities from them: bg-surface, text-muted, bg-accent, rounded-card, ...
+ */
+@theme {
+  --color-bg: #333333;
+  --color-surface: #2a2a2a;
+  --color-surface-2: #3d3d3d;
+  --color-border: #5e5e5e;
+  --color-text: #ffffff;
+  --color-muted: #b8b8b8;
+  --color-accent: #ffd839;
+  --color-accent-ink: #1a1a1a;
+  --color-accent-2: #ffe66d;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #ff9b9b;
+
+  /* Festive colours for the Christmas decoration only (src/components/ui/christmas-decor.tsx). */
+  --color-festive-red: #d62828;
+  --color-festive-green: #2f9e44;
+
+  --radius-card: 14px;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}

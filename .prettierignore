@@ -1,0 +1,17 @@
+# Generated or recorded output: not formatted by hand.
+.next
+node_modules
+coverage
+test-results
+playwright-report
+out
+build
+pnpm-lock.yaml
+tsconfig.tsbuildinfo
+next-env.d.ts
+.superpowers
+# Drizzle snapshots and journal are written by drizzle-kit.
+src/db/migrations
+# Plan and spec records are kept as written.
+docs/superpowers
+.impeccable

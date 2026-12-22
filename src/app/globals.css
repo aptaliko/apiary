@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import '../../design/tokens.css';
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-2);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Christmas decoration (src/components/ui/christmas-decor.tsx). */
+.festive-snow {
+  overflow: hidden;
+}
+
+.festive-flake {
+  position: absolute;
+  top: 0;
+  color: var(--color-text);
+  opacity: 0.7;
+  animation-name: festive-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.festive-star {
+  position: absolute;
+  animation: festive-twinkle 3s ease-in-out infinite;
+}
+
+.festive-bulb {
+  background: currentColor;
+  box-shadow: 0 0 6px 1px currentColor;
+  animation: festive-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes festive-fall {
+  from {
+    transform: translate3d(0, -5vh, 0);
+  }
+  to {
+    transform: translate3d(var(--sway), 105vh, 0);
+  }
+}
+
+@keyframes festive-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Reduced motion: no falling snow, and the lights stay lit without twinkling. */
+@media (prefers-reduced-motion: reduce) {
+  .festive-snow {
+    display: none;
+  }
+
+  .festive-bulb,
+  .festive-star {
+    animation: none;
+  }
+}

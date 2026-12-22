@@ -1,0 +1,14 @@
+# Keep secrets, local state and test output out of the build context.
+.git
+.github
+.next
+node_modules
+.env
+.env.*
+!.env.example
+.superpowers
+docs
+test-results
+playwright-report
+coverage
+*.log

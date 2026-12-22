@@ -1,0 +1,28 @@
+name: apiary
+
+# Local development only. The app itself runs with `pnpm dev` on the host;
+# this file starts PostgreSQL. Every port is bound to 127.0.0.1.
+# The database password below is a local-only default, not a secret; it is
+# never reachable from outside this machine.
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: apiary
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-apiary_local}
+      POSTGRES_DB: apiary
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - apiary_pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U apiary -d apiary']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  apiary_pgdata:
