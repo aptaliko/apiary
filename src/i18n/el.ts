@@ -8,6 +8,10 @@ export const el = {
   'hive.tabHarvests': 'Τρύγοι',
   'hive.sections': 'Ενότητες μελισσιού',
   'hive.back': 'Όλα τα μελίσσια',
+  'hive.edit': 'Επεξεργασία μελισσιού',
+  'hive.save': 'Αποθήκευση',
+  'hive.delete': 'Διαγραφή μελισσιού',
+  'hive.deleteWarning': 'Θα διαγραφούν και όλοι οι έλεγχοι και οι τρύγοι αυτού του μελισσιού.',
 
   'records.newInspection': 'Νέος έλεγχος',
   'records.editInspection': 'Επεξεργασία ελέγχου',

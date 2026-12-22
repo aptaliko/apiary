@@ -29,6 +29,12 @@ export default async function HivePage({
         {t('hive.back')}
       </Link>
       <h1 className="mb-4 text-2xl font-bold">{hive.name}</h1>
+      <Link
+        href={`/hives/${hive.id}/edit`}
+        className="mb-4 inline-flex min-h-12 items-center text-lg font-semibold underline"
+      >
+        {t('hive.edit')}
+      </Link>
       <HiveTabs hiveId={hive.id} active={active} />
       {active === 'inspections' ? <InspectionsTab hiveId={hive.id} /> : <HarvestsTab hiveId={hive.id} />}
     </>
