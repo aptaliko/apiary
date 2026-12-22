@@ -1,14 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { closeTestDb } from '../helpers/db';
 import { resetRecords, signInWithCookie } from '../helpers/e2e-owner';
 
 test.beforeEach(async ({ page, baseURL }) => {
   await resetRecords();
   await signInWithCookie(page, baseURL ?? 'http://localhost:3100');
-});
-
-test.afterAll(async () => {
-  await closeTestDb();
 });
 
 test('shows the empty list with no hives', async ({ page }) => {

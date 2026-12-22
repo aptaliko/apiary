@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { closeTestDb, insertHive } from '../helpers/db';
+import { insertHive } from '../helpers/db';
 import { resetRecords, signInWithCookie } from '../helpers/e2e-owner';
 
 let hiveId = '';
@@ -8,10 +8,6 @@ test.beforeEach(async ({ page, baseURL }) => {
   await resetRecords();
   hiveId = await insertHive({ name: '3' });
   await signInWithCookie(page, baseURL ?? 'http://localhost:3100');
-});
-
-test.afterAll(async () => {
-  await closeTestDb();
 });
 
 test('records an inspection by tapping the numbers, then lists it', async ({ page }) => {
