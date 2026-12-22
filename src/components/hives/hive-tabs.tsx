@@ -17,7 +17,7 @@ export function HiveTabs({ hiveId, active }: { hiveId: string; active: 'inspecti
             href={`/hives/${hiveId}?tab=${tab.key}`}
             aria-current={current ? 'page' : undefined}
             className={`flex min-h-12 flex-1 items-center justify-center text-lg ${
-              current ? 'border-b-4 border-amber-600 font-bold' : 'text-stone-600'
+              current ? 'border-b-4 border-amber-700 font-bold' : 'text-stone-600'
             }`}
           >
             {tab.label}

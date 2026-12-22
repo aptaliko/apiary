@@ -16,7 +16,7 @@ export async function HarvestsTab({ hiveId }: { hiveId: string }) {
         </h2>
         <Link
           href={`/hives/${hiveId}/harvests/new`}
-          className="inline-flex min-h-12 items-center rounded-lg bg-amber-600 px-5 text-lg font-semibold text-white"
+          className="inline-flex min-h-12 items-center rounded-lg bg-amber-700 px-5 text-lg font-semibold text-white"
         >
           {t('records.newHarvest')}
         </Link>

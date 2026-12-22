@@ -3,8 +3,7 @@
 
 @layer base {
   html {
-    background: var(--color-bg);
-    color: var(--color-text);
+    @apply bg-stone-50 text-stone-900;
   }
 
   body {
@@ -12,7 +11,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-2);
+    outline: 2px solid var(--color-accent-ink);
     outline-offset: 2px;
   }
 
