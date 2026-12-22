@@ -45,7 +45,7 @@ test('edits an inspection and deletes it after a second tap', async ({ page }) =
   await page.getByRole('button', { name: 'Αποθήκευση' }).click();
   await expect(page).toHaveURL(new RegExp(`/hives/${hiveId}\\?tab=inspections$`));
 
-  await page.getByRole('link', { name: 'Επεξεργασία' }).click();
+  await page.getByRole('link', { name: 'Επεξεργασία', exact: true }).click();
   await page.getByRole('group', { name: 'Πλαίσια πληθυσμού' }).getByRole('button', { name: '15', exact: true }).click();
   await page.getByRole('button', { name: 'Αποθήκευση' }).click();
   await expect(page.locator('[data-inspection-row]').first()).toContainText('15');

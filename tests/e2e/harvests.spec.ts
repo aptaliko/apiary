@@ -36,7 +36,7 @@ test('edits a harvest to fourteen kilograms, then deletes it after a second tap'
   await page.getByRole('button', { name: 'Αποθήκευση' }).click();
   await expect(page).toHaveURL(new RegExp(`/hives/${hiveId}\\?tab=harvests$`));
 
-  await page.getByRole('link', { name: 'Επεξεργασία' }).click();
+  await page.getByRole('link', { name: 'Επεξεργασία', exact: true }).click();
   await page.getByRole('group', { name: 'Κιλά' }).getByRole('button', { name: '+5' }).click();
   await expect(page.getByRole('group', { name: 'Κιλά' }).locator('output')).toHaveText('14 κ.');
   await page.getByRole('button', { name: 'Αποθήκευση' }).click();
