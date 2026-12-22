@@ -2,6 +2,7 @@
 // actions name a key through the t function, and tests/i18n/catalogue.test.ts checks that each key exists.
 export const el = {
   'app.name': 'Μελίσσια',
+  'records.kilogramsShort': 'κ.',
 
   'app.loading': 'Φόρτωση…',
   'app.backHome': 'Επιστροφή στην αρχική σελίδα',
