@@ -21,6 +21,8 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],
+  // Creates the owner in the test database once, before the run (tests/helpers/e2e-global-setup.ts).
+  globalSetup: './tests/helpers/e2e-global-setup.ts',
   use: {
     baseURL,
     trace: 'retain-on-failure',
@@ -46,10 +48,6 @@ export default defineConfig({
       ...process.env,
       DATABASE_URL: process.env.DATABASE_URL_TEST ?? '',
       BETTER_AUTH_URL: baseURL,
-      // The gate tests need an admin without TOTP to be refused, so the dev skip is off here.
-      DEV_SKIP_ADMIN_TOTP: '',
-      // The member sign-up test goes through the sign-up form, an optional add-on.
-      MEMBER_SIGN_UP: 'true',
     },
     timeout: 120_000,
   },

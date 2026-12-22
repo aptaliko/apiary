@@ -4,6 +4,11 @@ export const el = {
   'app.name': 'Μελίσσια',
   'records.kilogramsShort': 'κ.',
 
+  'hives.title': 'Τα μελίσσια μου',
+  'hives.empty': 'Δεν υπάρχουν μελίσσια ακόμη.',
+  'hives.nameLabel': 'Όνομα μελισσιού',
+  'hives.add': 'Προσθήκη μελισσιού',
+
   'app.loading': 'Φόρτωση…',
   'app.backHome': 'Επιστροφή στην αρχική σελίδα',
 
