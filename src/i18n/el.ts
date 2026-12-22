@@ -3,6 +3,18 @@
 export const el = {
   'app.name': 'Μελίσσια',
 
+  'app.loading': 'Φόρτωση…',
+  'app.backHome': 'Επιστροφή στην αρχική σελίδα',
+
+  'auth.passwordLabel': 'Κωδικός',
+  'auth.signIn': 'Είσοδος',
+  'auth.wrongPassword': 'Ο κωδικός δεν είναι σωστός.',
+  'auth.rateLimited': 'Πολλές προσπάθειες. Δοκιμάστε ξανά σε ένα λεπτό.',
+  'auth.signOut': 'Αποσύνδεση',
+
+  'page.notFound': 'Η σελίδα δεν βρέθηκε.',
+  'page.retry': 'Δοκιμάστε ξανά',
+
   'errors.UNEXPECTED': 'Κάτι δεν πήγε καλά. Δοκιμάστε ξανά σε λίγο.',
   'errors.NETWORK': 'Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.',
   'errors.UNAUTHENTICATED': 'Πρέπει να συνδεθείτε.',
