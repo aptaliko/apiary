@@ -6,6 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { db } from '@/db/client';
 import * as schema from '@/db/schema';
 import { trustedProxies } from '@/lib/client-ip';
+import { logger } from '@/lib/logger';
 
 const DAY = 60 * 60 * 24;
 
@@ -73,7 +74,10 @@ export const auth = betterAuth({
       if (ctx.path !== '/sign-in/email') return;
       const returned = ctx.context.returned;
       if (isAPIError(returned)) {
-        console.warn('sign-in refused', returned.body?.code ?? 'UNKNOWN', returned.statusCode);
+        logger.warn('sign-in refused', {
+          'auth.reason': returned.body?.code ?? 'UNKNOWN',
+          'http.response.status_code': returned.statusCode,
+        });
       }
     }),
   },
