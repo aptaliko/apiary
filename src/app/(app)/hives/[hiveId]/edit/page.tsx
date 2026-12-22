@@ -4,11 +4,13 @@ import { EditHiveForm } from '@/components/hives/edit-hive-form';
 import { DeleteButton } from '@/components/records/delete-button';
 import { t } from '@/i18n';
 import { getHive } from '@/domain/hives';
+import { requireOwnerPage } from '@/lib/session';
 
 export const instant = false;
 
 // Renames the hive, or deletes it. Deleting also deletes its inspections and harvests (the database cascades).
 export default async function EditHivePage({ params }: { params: Promise<{ hiveId: string }> }) {
+  await requireOwnerPage();
   const { hiveId } = await params;
   const hive = await getHive(hiveId);
   if (!hive) notFound();

@@ -1,4 +1,5 @@
 import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { auth } from '@/lib/auth';
 
 export type OwnerSession = { userId: string; sessionId: string };
@@ -11,4 +12,10 @@ export async function getOwnerSession(requestHeaders?: Headers): Promise<OwnerSe
   });
   if (!result) return null;
   return { userId: result.user.id, sessionId: result.session.id };
+}
+
+// Every page calls this itself. The (app) layout checks the session only on the first load: a
+// client navigation between pages keeps that layout mounted and does not run its check again.
+export async function requireOwnerPage(): Promise<void> {
+  if (!(await getOwnerSession())) redirect('/sign-in');
 }

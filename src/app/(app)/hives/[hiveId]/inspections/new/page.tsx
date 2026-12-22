@@ -3,10 +3,12 @@ import { InspectionForm } from '@/components/records/inspection-form';
 import { t } from '@/i18n';
 import { getHive } from '@/domain/hives';
 import { athensToday } from '@/lib/athens-date';
+import { requireOwnerPage } from '@/lib/session';
 
 export const instant = false;
 
 export default async function NewInspectionPage({ params }: { params: Promise<{ hiveId: string }> }) {
+  await requireOwnerPage();
   const { hiveId } = await params;
   const hive = await getHive(hiveId);
   if (!hive) notFound();

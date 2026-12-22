@@ -3,10 +3,12 @@ import { HarvestForm } from '@/components/records/harvest-form';
 import { t } from '@/i18n';
 import { getHarvest } from '@/domain/harvests';
 import { athensToday } from '@/lib/athens-date';
+import { requireOwnerPage } from '@/lib/session';
 
 export const instant = false;
 
 export default async function EditHarvestPage({ params }: { params: Promise<{ hiveId: string; harvestId: string }> }) {
+  await requireOwnerPage();
   const { hiveId, harvestId } = await params;
   const harvest = await getHarvest(harvestId);
   if (!harvest || harvest.hiveId !== hiveId) notFound();

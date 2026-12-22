@@ -5,6 +5,7 @@ import { HarvestsTab } from '@/components/records/harvests-tab';
 import { InspectionsTab } from '@/components/records/inspections-tab';
 import { t } from '@/i18n';
 import { getHive } from '@/domain/hives';
+import { requireOwnerPage } from '@/lib/session';
 
 // Reads the hive at request time, so the route blocks on it (instant = false) as the other dynamic pages do.
 export const instant = false;
@@ -17,6 +18,7 @@ export default async function HivePage({
   params: Promise<{ hiveId: string }>;
   searchParams: Promise<{ tab?: string }>;
 }) {
+  await requireOwnerPage();
   const { hiveId } = await params;
   const { tab } = await searchParams;
   const hive = await getHive(hiveId);
