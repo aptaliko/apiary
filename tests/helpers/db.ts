@@ -39,3 +39,37 @@ export async function insertHive(overrides: Partial<typeof schema.hives.$inferIn
   });
   return id;
 }
+
+export async function insertInspection(
+  hiveId: string,
+  overrides: Partial<typeof schema.inspections.$inferInsert> = {},
+): Promise<string> {
+  const id = overrides.id ?? randomUUID();
+  await testDb.insert(schema.inspections).values({
+    inspectedOn: '2026-12-01',
+    populationFrames: 8,
+    broodFrames: 4,
+    foodSupply: 6,
+    emptyFrames: 2,
+    queenAge: 1,
+    ...overrides,
+    hiveId,
+    id,
+  });
+  return id;
+}
+
+export async function insertHarvest(
+  hiveId: string,
+  overrides: Partial<typeof schema.harvests.$inferInsert> = {},
+): Promise<string> {
+  const id = overrides.id ?? randomUUID();
+  await testDb.insert(schema.harvests).values({
+    harvestedOn: '2026-12-01',
+    kilograms: 12,
+    ...overrides,
+    hiveId,
+    id,
+  });
+  return id;
+}
