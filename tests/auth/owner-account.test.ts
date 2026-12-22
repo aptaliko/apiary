@@ -3,12 +3,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import * as schema from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { OWNER_EMAIL } from '@/lib/owner';
-import {
-  createOwner,
-  OwnerExistsError,
-  OwnerMissingError,
-  setOwnerPassword,
-} from '@/lib/owner-account';
+import { createOwner, OwnerExistsError, OwnerMissingError, setOwnerPassword } from '@/lib/owner-account';
 import { closeTestDb, resetDb, testDb } from '../helpers/db';
 
 const FIRST = 'abcdefghijkl';

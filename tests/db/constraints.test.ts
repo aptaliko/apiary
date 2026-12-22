@@ -29,7 +29,9 @@ afterAll(async () => {
 describe('inspection number ranges', () => {
   it('rejects a population of 21 frames', async () => {
     const hiveId = await insertHive();
-    await expect(testDb.insert(schema.inspections).values(inspection(hiveId, { populationFrames: 21 }))).rejects.toThrow();
+    await expect(
+      testDb.insert(schema.inspections).values(inspection(hiveId, { populationFrames: 21 })),
+    ).rejects.toThrow();
   });
 
   it('rejects a brood of -1 frames', async () => {
@@ -56,9 +58,7 @@ describe('inspection number ranges', () => {
 describe('harvest kilogram range', () => {
   it('rejects 201 kilograms', async () => {
     const hiveId = await insertHive();
-    await expect(
-      testDb.insert(schema.harvests).values({ hiveId, harvestedOn: DAY, kilograms: 201 }),
-    ).rejects.toThrow();
+    await expect(testDb.insert(schema.harvests).values({ hiveId, harvestedOn: DAY, kilograms: 201 })).rejects.toThrow();
   });
 
   it('accepts 200 kilograms', async () => {

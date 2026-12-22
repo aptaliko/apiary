@@ -1,7 +1,13 @@
 // Command-line wrapper for the owner account. Run through `pnpm seed:owner` or
 // `pnpm owner:set-password`, which read OWNER_PASSWORD from .env.local.
 import { pool } from '@/db/client';
-import { createOwner, OwnerExistsError, OwnerMissingError, PasswordLengthError, setOwnerPassword } from '@/lib/owner-account';
+import {
+  createOwner,
+  OwnerExistsError,
+  OwnerMissingError,
+  PasswordLengthError,
+  setOwnerPassword,
+} from '@/lib/owner-account';
 
 async function main(): Promise<number> {
   const command = process.argv[2];
