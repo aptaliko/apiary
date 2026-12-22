@@ -4,6 +4,27 @@ export const el = {
   'app.name': 'Μελίσσια',
   'records.kilogramsShort': 'κ.',
 
+  'hive.tabInspections': 'Έλεγχοι',
+  'hive.tabHarvests': 'Τρύγοι',
+  'hive.sections': 'Ενότητες μελισσιού',
+  'hive.back': 'Όλα τα μελίσσια',
+
+  'records.newInspection': 'Νέος έλεγχος',
+  'records.editInspection': 'Επεξεργασία ελέγχου',
+  'records.edit': 'Επεξεργασία',
+  'records.delete': 'Διαγραφή',
+  'records.confirmDelete': 'Επιβεβαίωση διαγραφής',
+  'records.cancel': 'Ακύρωση',
+  'records.save': 'Αποθήκευση',
+  'records.empty': 'Δεν υπάρχουν εγγραφές ακόμη.',
+  'records.date': 'Ημερομηνία',
+
+  'inspection.populationFrames': 'Πλαίσια πληθυσμού',
+  'inspection.broodFrames': 'Πλαίσια γόνου',
+  'inspection.foodSupply': 'Επάρκεια τροφών',
+  'inspection.emptyFrames': 'Άχτιστα τελάρα',
+  'inspection.queenAge': 'Ηλικία βασίλισσας',
+
   'hives.title': 'Τα μελίσσια μου',
   'hives.empty': 'Δεν υπάρχουν μελίσσια ακόμη.',
   'hives.nameLabel': 'Όνομα μελισσιού',

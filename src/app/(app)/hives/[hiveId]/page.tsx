@@ -1,0 +1,35 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { HiveTabs } from '@/components/hives/hive-tabs';
+import { InspectionsTab } from '@/components/records/inspections-tab';
+import { t } from '@/i18n';
+import { getHive } from '@/domain/hives';
+
+// Reads the hive at request time, so the route blocks on it (instant = false) as the other dynamic pages do.
+export const instant = false;
+
+// A hive's page: its name, and its inspections and harvests in two tabs. The first tab is Inspections.
+export default async function HivePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ hiveId: string }>;
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  const { hiveId } = await params;
+  const { tab } = await searchParams;
+  const hive = await getHive(hiveId);
+  if (!hive) notFound();
+
+  const active = tab === 'harvests' ? 'harvests' : 'inspections';
+  return (
+    <>
+      <Link href="/" className="mb-4 inline-flex min-h-12 items-center text-lg font-semibold underline">
+        {t('hive.back')}
+      </Link>
+      <h1 className="mb-4 text-2xl font-bold">{hive.name}</h1>
+      <HiveTabs hiveId={hive.id} active={active} />
+      {active === 'inspections' ? <InspectionsTab hiveId={hive.id} /> : <p className="text-lg">{t('records.empty')}</p>}
+    </>
+  );
+}
