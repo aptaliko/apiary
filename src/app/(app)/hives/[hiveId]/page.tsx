@@ -27,16 +27,22 @@ export default async function HivePage({
   const active = tab === 'harvests' ? 'harvests' : 'inspections';
   return (
     <>
-      <Link href="/" className="mb-4 inline-flex min-h-12 items-center text-lg font-semibold underline">
+      <Link
+        href="/"
+        className="mb-3 inline-flex min-h-12 items-center gap-2 text-lg font-semibold text-stone-700 hover:text-stone-900 hover:underline"
+      >
+        <span aria-hidden="true">←</span>
         {t('hive.back')}
       </Link>
-      <h1 className="mb-4 text-2xl font-bold">{hive.name}</h1>
-      <Link
-        href={`/hives/${hive.id}/edit`}
-        className="mb-4 inline-flex min-h-12 items-center text-lg font-semibold underline"
-      >
-        {t('hive.edit')}
-      </Link>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">{hive.name}</h1>
+        <Link
+          href={`/hives/${hive.id}/edit`}
+          className="inline-flex min-h-12 items-center rounded-lg border border-stone-400 bg-white px-5 text-lg font-semibold text-stone-900 hover:bg-stone-100"
+        >
+          {t('hive.edit')}
+        </Link>
+      </div>
       <HiveTabs hiveId={hive.id} active={active} />
       {active === 'inspections' ? <InspectionsTab hiveId={hive.id} /> : <HarvestsTab hiveId={hive.id} />}
     </>
