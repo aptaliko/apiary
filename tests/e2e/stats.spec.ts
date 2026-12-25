@@ -33,9 +33,7 @@ test('the statistics tab draws one chart per inspection measure and one for harv
   await expect(page.locator('figure')).toHaveCount(6);
 });
 
-test('the statistics tab lists the same values in a table, newest first', async ({
-  page,
-}) => {
+test('the statistics tab lists the same values in a table, newest first', async ({ page }) => {
   await insertInspection(hiveId, { inspectedOn: '2026-06-01', populationFrames: 4 });
   await insertInspection(hiveId, { inspectedOn: '2026-06-20', populationFrames: 9 });
 

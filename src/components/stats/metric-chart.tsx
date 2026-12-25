@@ -44,10 +44,13 @@ export function MetricChart({
   const scale = niceTicks(largest);
   const first = dayNumber(points[0].day);
   const last = dayNumber(points[points.length - 1].day);
-  const x = (day: string) => LEFT + plotX(dayNumber(day), first, last, plotWidth);
+  const barWidth = Math.max(4, Math.min(24, (plotWidth / points.length) * 0.6));
+  // A bar is centred on its date, so the first and last dates are pulled in by half a bar width; the
+  // bars then stay inside the plot instead of running over the y-axis labels.
+  const inset = kind === 'bar' ? barWidth / 2 : 0;
+  const x = (day: string) => LEFT + inset + plotX(dayNumber(day), first, last, plotWidth - 2 * inset);
   const y = (value: number) => TOP + plotY(value, scale.top, plotHeight);
   const baseline = TOP + plotHeight;
-  const barWidth = Math.max(4, Math.min(24, (plotWidth / points.length) * 0.6));
   const path = points.map((point, index) => `${index === 0 ? 'M' : 'L'}${x(point.day)} ${y(point.value)}`).join(' ');
 
   return (
