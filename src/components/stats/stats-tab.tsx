@@ -92,11 +92,14 @@ export async function StatsTab({ hiveId }: { hiveId: string }) {
           <p className="text-lg">{t('records.empty')}</p>
         ) : (
           <>
-            <MetricChart
-              title={t('records.kilograms')}
-              points={harvestsByDay.map((row) => ({ day: row.day, value: row.kilograms }))}
-              kind="bar"
-            />
+            {/* One column wide on desktop, like an inspection chart, so the drawn text is the same size. */}
+            <div className="md:max-w-[calc(50%-0.5rem)]">
+              <MetricChart
+                title={t('records.kilograms')}
+                points={harvestsByDay.map((row) => ({ day: row.day, value: row.kilograms }))}
+                kind="bar"
+              />
+            </div>
             <details className="rounded-lg border border-line bg-surface p-4">
               <summary className="cursor-pointer text-lg font-semibold">{t('stats.table')}</summary>
               <table className="mt-4 w-full border-collapse text-base">
