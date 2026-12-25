@@ -20,7 +20,7 @@ export function Field({
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-red-700">
+        <p id={`${id}-error`} role="alert" className="text-danger">
           {error}
         </p>
       ) : null}

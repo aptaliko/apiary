@@ -41,11 +41,11 @@ export function AddHiveForm() {
           onChange={(event) => setName(event.target.value)}
           aria-describedby={nameError ? 'hive-name-error' : undefined}
           aria-invalid={nameError ? true : undefined}
-          className="min-h-12 rounded-lg border border-stone-400 bg-white px-4 text-lg"
+          className="min-h-12 rounded-lg border border-line bg-surface px-4 text-lg"
         />
       </Field>
       {error && !nameError ? (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-danger">
           {error.message}
         </p>
       ) : null}

@@ -3,15 +3,21 @@
 
 @layer base {
   html {
-    @apply bg-stone-50 text-stone-900;
+    color-scheme: dark;
+    @apply bg-canvas text-ink;
   }
 
   body {
     font-family: var(--font-sans);
   }
 
+  ::selection {
+    background-color: var(--color-honey);
+    color: var(--color-on-honey);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-accent-ink);
+    outline: 2px solid var(--color-honey);
     outline-offset: 2px;
   }
 
@@ -27,92 +33,9 @@
   }
 }
 
-/* Christmas decoration (src/components/ui/christmas-decor.tsx). */
-.festive-snow {
-  overflow: hidden;
-}
-
-.festive-flake {
-  position: absolute;
-  top: 0;
-  color: var(--color-text);
-  opacity: 0.7;
-  animation-name: festive-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-.festive-star {
-  position: absolute;
-  animation: festive-twinkle 3s ease-in-out infinite;
-}
-
-.festive-bulb {
-  background: currentColor;
-  box-shadow: 0 0 6px 1px currentColor;
-  animation: festive-twinkle 2.4s ease-in-out infinite;
-}
-
-@keyframes festive-fall {
-  from {
-    transform: translate3d(0, -5vh, 0);
-  }
-  to {
-    transform: translate3d(var(--sway), 105vh, 0);
-  }
-}
-
-@keyframes festive-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
-}
-
-/* Reduced motion: no falling snow, and the lights stay lit without twinkling. */
+/* The bees (src/components/ui/bees.tsx) are decoration: they do not show when reduced motion is on. */
 @media (prefers-reduced-motion: reduce) {
-  .festive-snow {
-    display: none;
-  }
-
-  .festive-bulb,
-  .festive-star {
-    animation: none;
-  }
-}
-
-/* Bees (src/components/ui/bees.tsx): each one flies across the page and bobs up and down on the way. */
-.bee-fly {
-  animation-name: bee-fly;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-@keyframes bee-fly {
-  0% {
-    transform: translate3d(-40px, 0, 0);
-  }
-  25% {
-    transform: translate3d(25vw, -10px, 0) rotate(-6deg);
-  }
-  50% {
-    transform: translate3d(50vw, 8px, 0) rotate(5deg);
-  }
-  75% {
-    transform: translate3d(75vw, -6px, 0) rotate(-4deg);
-  }
-  100% {
-    transform: translate3d(calc(100vw + 40px), 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bee-fly {
+  .bee-layer {
     display: none;
   }
 }

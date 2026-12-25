@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { deleteInspectionAction } from '@/actions/inspections';
 import { DeleteButton } from '@/components/records/delete-button';
+import { Icon } from '@/components/ui/icon';
 import { t } from '@/i18n';
 import { listInspections } from '@/domain/inspections';
 import { formatDay } from '@/lib/format-date';
 
-// The hive's inspections, newest first, each with its five numbers, edit and delete.
+// The hive's inspections, newest first, each with its five numbers, edit and delete. The add and edit
+// controls are icons; their Greek names are screen-reader text and tooltips.
 export async function InspectionsTab({ hiveId }: { hiveId: string }) {
   const inspections = await listInspections(hiveId);
   return (
@@ -16,9 +18,11 @@ export async function InspectionsTab({ hiveId }: { hiveId: string }) {
         </h2>
         <Link
           href={`/hives/${hiveId}/inspections/new`}
-          className="inline-flex min-h-12 items-center rounded-lg bg-amber-700 px-5 text-lg font-semibold text-white"
+          title={t('records.newInspection')}
+          className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg bg-honey text-on-honey"
         >
-          {t('records.newInspection')}
+          <Icon name="plus" />
+          <span className="sr-only">{t('records.newInspection')}</span>
         </Link>
       </div>
       {inspections.length === 0 ? (
@@ -26,7 +30,7 @@ export async function InspectionsTab({ hiveId }: { hiveId: string }) {
       ) : (
         <ul className="flex flex-col gap-3">
           {inspections.map((inspection) => (
-            <li key={inspection.id} data-inspection-row className="rounded-lg border border-stone-300 bg-white p-4">
+            <li key={inspection.id} data-inspection-row className="rounded-lg border border-line bg-surface p-4">
               <p className="text-lg font-semibold">{formatDay(inspection.inspectedOn)}</p>
               <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-base">
                 <dt>{t('inspection.populationFrames')}</dt>
@@ -40,12 +44,14 @@ export async function InspectionsTab({ hiveId }: { hiveId: string }) {
                 <dt>{t('inspection.queenAge')}</dt>
                 <dd className="font-semibold tabular-nums">{inspection.queenAge}</dd>
               </dl>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 <Link
                   href={`/hives/${hiveId}/inspections/${inspection.id}/edit`}
-                  className="inline-flex min-h-12 items-center rounded-lg border border-stone-400 bg-white px-4 text-lg font-semibold text-stone-900"
+                  title={t('records.edit')}
+                  className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-lg border border-line bg-surface text-ink"
                 >
-                  {t('records.edit')}
+                  <Icon name="pencil" />
+                  <span className="sr-only">{t('records.edit')}</span>
                 </Link>
                 <DeleteButton recordId={inspection.id} onDelete={deleteInspectionAction} />
               </div>

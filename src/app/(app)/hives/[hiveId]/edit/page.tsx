@@ -18,7 +18,7 @@ export default async function EditHivePage({ params }: { params: Promise<{ hiveI
     <div className="flex flex-col gap-8">
       <h1 className="text-2xl font-bold">{t('hive.edit')}</h1>
       <EditHiveForm hiveId={hive.id} initialName={hive.name} />
-      <section aria-label={t('hive.delete')} className="border-t border-stone-300 pt-6">
+      <section aria-label={t('hive.delete')} className="border-t border-line pt-6">
         <DeleteButton
           recordId={hive.id}
           onDelete={deleteHiveAction}

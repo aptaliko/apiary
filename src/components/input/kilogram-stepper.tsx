@@ -25,7 +25,7 @@ export function KilogramStepper({
             key={delta}
             type="button"
             onClick={() => onChange(stepKilograms(value, delta))}
-            className="min-h-12 min-w-12 rounded-lg border border-stone-400 bg-white px-3 text-lg font-semibold text-stone-900"
+            className="min-h-12 min-w-12 rounded-lg border border-line bg-surface px-3 text-lg font-semibold text-ink"
           >
             {delta}
           </button>
@@ -38,7 +38,7 @@ export function KilogramStepper({
             key={delta}
             type="button"
             onClick={() => onChange(stepKilograms(value, delta))}
-            className="min-h-12 min-w-12 rounded-lg border border-stone-400 bg-white px-3 text-lg font-semibold text-stone-900"
+            className="min-h-12 min-w-12 rounded-lg border border-line bg-surface px-3 text-lg font-semibold text-ink"
           >
             +{delta}
           </button>

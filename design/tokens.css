@@ -1,30 +1,22 @@
 /*
- * Single source of colour, radius and font for Reforme (spec section 18).
- * Palette taken from the REFORMe logo and gym photos: the logo's charcoal is
- * the background, its yellow is the accent, white is the text. Nothing else
- * in the repository may contain a raw hex colour
- * (test: tests/design/no-raw-hex.test.ts).
+ * Single source of colour, radius and font for Apiary.
+ * A dark theme in the colours of a hive at dusk: warm near-black wax for the page, honey amber for
+ * the accent, cream for text. Dark text sits on honey, never white (white on amber failed contrast).
+ * Nothing else in the repository may contain a raw hex colour: components use these names only.
  *
- * Tailwind v4 emits these as custom properties on :root and generates the
- * utilities from them: bg-surface, text-muted, bg-accent, rounded-card, ...
+ * Tailwind v4 emits these as custom properties on :root and generates the utilities from them:
+ * bg-canvas, bg-surface, text-ink, text-muted, border-line, bg-honey, text-on-honey, text-danger.
  */
 @theme {
-  --color-bg: #333333;
-  --color-surface: #2a2a2a;
-  --color-surface-2: #3d3d3d;
-  --color-border: #5e5e5e;
-  --color-text: #ffffff;
-  --color-muted: #b8b8b8;
-  --color-accent: #ffd839;
-  --color-accent-ink: #1a1a1a;
-  --color-accent-2: #ffe66d;
-  --color-success: #34d399;
-  --color-warning: #fbbf24;
-  --color-danger: #ff9b9b;
-
-  /* Festive colours for the Christmas decoration only (src/components/ui/christmas-decor.tsx). */
-  --color-festive-red: #d62828;
-  --color-festive-green: #2f9e44;
+  --color-canvas: #1c1812;
+  --color-surface: #2a2219;
+  --color-raised: #372d21;
+  --color-line: #5b4c36;
+  --color-ink: #f7edd6;
+  --color-muted: #cdb991;
+  --color-honey: #f5b335;
+  --color-on-honey: #1c1812;
+  --color-danger: #ff8f7a;
 
   --radius-card: 14px;
 

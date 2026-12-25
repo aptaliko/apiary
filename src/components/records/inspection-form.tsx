@@ -73,7 +73,7 @@ export function InspectionForm({
           type="date"
           value={values.inspectedOn}
           onChange={(event) => setValues({ ...values, inspectedOn: event.target.value })}
-          className="min-h-12 rounded-lg border border-stone-400 bg-white px-4 text-lg"
+          className="min-h-12 rounded-lg border border-line bg-surface px-4 text-lg"
         />
       </Field>
       {NUMBER_FIELDS.map((field) => (
@@ -88,7 +88,7 @@ export function InspectionForm({
         />
       ))}
       {message ? (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-danger">
           {message}
         </p>
       ) : null}

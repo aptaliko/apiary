@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
 import type { ActionResult } from '@/lib/action-result';
 import { t, type MessageKey } from '@/i18n';
 import { settle } from '@/lib/unexpected';
@@ -45,15 +46,18 @@ export function DeleteButton({
   }
 
   if (!armed) {
+    // The first tap is an icon; its name is screen-reader text and a tooltip. The words appear only
+    // with the confirmation, which says what will happen.
     return (
-      <Button variant="secondary" onClick={() => setArmed(true)}>
-        {t(label)}
+      <Button variant="secondary" title={t(label)} onClick={() => setArmed(true)} className="min-w-12 px-0 text-danger">
+        <Icon name="trash" />
+        <span className="sr-only">{t(label)}</span>
       </Button>
     );
   }
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {warning ? <p className="w-full text-lg text-red-700">{t(warning)}</p> : null}
+      {warning ? <p className="w-full text-lg text-danger">{t(warning)}</p> : null}
       <Button onClick={confirm} disabled={pending}>
         {t('records.confirmDelete')}
       </Button>
@@ -61,7 +65,7 @@ export function DeleteButton({
         {t('records.cancel')}
       </Button>
       {message ? (
-        <p role="alert" className="w-full text-red-700">
+        <p role="alert" className="w-full text-danger">
           {message}
         </p>
       ) : null}

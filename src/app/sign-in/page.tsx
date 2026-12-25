@@ -25,7 +25,7 @@ export default async function SignInPage() {
             <SignInForm />
             <Link
               href="/password"
-              className="inline-flex min-h-12 items-center justify-center text-lg font-semibold text-stone-700 underline hover:text-stone-900"
+              className="inline-flex min-h-12 items-center justify-center text-lg font-semibold text-muted underline hover:text-ink"
             >
               {t('auth.changeTitle')}
             </Link>

@@ -12,7 +12,7 @@ export function HiveList({ hives }: { hives: Hive[] }) {
           <Link
             href={`/hives/${hive.id}`}
             data-hive-row
-            className="flex min-h-12 items-center rounded-lg border border-stone-300 bg-white px-4 text-xl font-semibold"
+            className="flex min-h-12 items-center rounded-lg border border-line bg-surface px-4 text-xl font-semibold"
           >
             {hive.name}
           </Link>

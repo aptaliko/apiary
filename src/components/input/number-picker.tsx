@@ -30,7 +30,7 @@ export function NumberPicker({
             aria-pressed={n === value}
             onClick={() => onChange(n)}
             className={`min-h-12 min-w-12 rounded-lg text-lg font-semibold tabular-nums ${
-              n === value ? 'bg-amber-700 text-white' : 'border border-stone-400 bg-white text-stone-900'
+              n === value ? 'bg-honey text-on-honey' : 'border border-line bg-surface text-ink'
             }`}
           >
             {n}

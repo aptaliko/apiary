@@ -57,7 +57,7 @@ export function SetupForm() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           aria-invalid={passwordError ? true : undefined}
-          className="min-h-12 rounded-lg border border-stone-400 bg-white px-4 text-lg"
+          className="min-h-12 rounded-lg border border-line bg-surface px-4 text-lg"
         />
       </Field>
       <Field id="confirm" label={t('auth.confirmLabel')} error={confirmError}>
@@ -69,11 +69,11 @@ export function SetupForm() {
           value={confirm}
           onChange={(event) => setConfirm(event.target.value)}
           aria-invalid={confirmError ? true : undefined}
-          className="min-h-12 rounded-lg border border-stone-400 bg-white px-4 text-lg"
+          className="min-h-12 rounded-lg border border-line bg-surface px-4 text-lg"
         />
       </Field>
       {message ? (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-danger">
           {message}
         </p>
       ) : null}

@@ -62,7 +62,7 @@ export function ChangePasswordForm() {
           value={current}
           onChange={(event) => setCurrent(event.target.value)}
           aria-invalid={currentError ? true : undefined}
-          className="min-h-12 rounded-lg border border-stone-400 bg-white px-4 text-lg"
+          className="min-h-12 rounded-lg border border-line bg-surface px-4 text-lg"
         />
       </Field>
       <Field id="next" label={t('auth.newLabel')} error={nextError}>
@@ -74,7 +74,7 @@ export function ChangePasswordForm() {
           value={next}
           onChange={(event) => setNext(event.target.value)}
           aria-invalid={nextError ? true : undefined}
-          className="min-h-12 rounded-lg border border-stone-400 bg-white px-4 text-lg"
+          className="min-h-12 rounded-lg border border-line bg-surface px-4 text-lg"
         />
       </Field>
       <Field id="confirm" label={t('auth.confirmLabel')} error={confirmError}>
@@ -86,11 +86,11 @@ export function ChangePasswordForm() {
           value={confirm}
           onChange={(event) => setConfirm(event.target.value)}
           aria-invalid={confirmError ? true : undefined}
-          className="min-h-12 rounded-lg border border-stone-400 bg-white px-4 text-lg"
+          className="min-h-12 rounded-lg border border-line bg-surface px-4 text-lg"
         />
       </Field>
       {message ? (
-        <p role="alert" className="text-red-700">
+        <p role="alert" className="text-danger">
           {message}
         </p>
       ) : null}

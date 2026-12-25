@@ -6,6 +6,8 @@ export const el = {
 
   'hive.tabInspections': 'Έλεγχοι',
   'hive.tabHarvests': 'Τρύγοι',
+  'hive.tabStats': 'Στατιστικά',
+  'stats.table': 'Οι τιμές σε πίνακα',
   'hive.sections': 'Ενότητες μελισσιού',
   'hive.back': 'Όλα τα μελίσσια',
   'hive.edit': 'Επεξεργασία μελισσιού',
