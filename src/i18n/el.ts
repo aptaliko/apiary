@@ -52,6 +52,7 @@ export const el = {
   'auth.confirmLabel': 'Επανάληψη νέου κωδικού',
   'auth.changeSubmit': 'Αλλαγή κωδικού',
   'auth.wrongCurrent': 'Ο τρέχων κωδικός δεν είναι σωστός.',
+  'auth.noPassword': 'Δεν έχει οριστεί ακόμη κωδικός.',
   'auth.passwordLength': 'Ο κωδικός πρέπει να έχει από 12 έως 128 χαρακτήρες.',
   'auth.mismatch': 'Οι δύο κωδικοί δεν ταιριάζουν.',
   'auth.setupTitle': 'Ορισμός κωδικού',
