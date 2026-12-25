@@ -69,3 +69,10 @@ test('the inspection and harvest lists have no serious or critical accessibility
   await expect(page.locator('[data-harvest-row]')).toHaveCount(1);
   await expectNoBlockingViolations(page, 'harvests list');
 });
+
+test('the change-password page has no serious or critical accessibility problems', async ({ page, baseURL }) => {
+  await signInWithCookie(page, baseURL ?? 'http://localhost:3100');
+  await page.goto('/password');
+  await expect(page.getByRole('heading', { name: 'Αλλαγή κωδικού' })).toBeVisible();
+  await expectNoBlockingViolations(page, 'password');
+});
