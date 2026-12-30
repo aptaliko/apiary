@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
 import { SetupForm } from '@/app/sign-in/setup-form';
 import { SignInForm } from '@/app/sign-in/sign-in-form';
 import { Bees } from '@/components/ui/bees';
@@ -13,6 +14,8 @@ export const instant = false;
 // Without a password yet, the page sets one. Once the owner exists, the page offers the two
 // choices: sign in, or change the password with the current one.
 export default async function SignInPage() {
+  // Per request, not prerendered: see the password page. The scripts need the request's CSP nonce.
+  await headers();
   if (await getOwnerSession()) redirect('/');
   const hasOwner = await ownerExists();
   return (

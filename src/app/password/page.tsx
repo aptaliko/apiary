@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import { ChangePasswordForm } from '@/components/auth/change-password-form';
 import { Bees } from '@/components/ui/bees';
 import { Icon } from '@/components/ui/icon';
@@ -7,7 +8,13 @@ import { t } from '@/i18n';
 // Changes the owner's password. It asks for the current password, so it needs no session and no mail.
 // It does not recover a forgotten password: that still needs `pnpm owner:set-password` run against the
 // database, because without the current password nothing here can prove who is asking.
-export default function PasswordPage() {
+// Reads the request headers, so it is rendered per request: the Content Security Policy nonce is set per
+// request, and a prerendered page's scripts would not carry it, so the browser would refuse to run them.
+// Reads the request headers at request time, so the route blocks on them as the other dynamic pages do.
+export const instant = false;
+
+export default async function PasswordPage() {
+  await headers();
   return (
     <div className="relative min-h-dvh overflow-hidden">
       <Bees />
