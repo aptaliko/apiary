@@ -50,6 +50,22 @@ export const harvestInputSchema = z.object({
   note: noteSchema,
 });
 
+// The treatment used against varroa: a name of 1 to 60 characters, spaces at the ends removed.
+export const treatmentTypeSchema = z
+  .string({ error: 'validation.required' })
+  .trim()
+  .min(1, { error: 'validation.treatmentTypeLength' })
+  .max(60, { error: 'validation.treatmentTypeLength' });
+
+export const treatmentInputSchema = z.object({
+  treatedOn: isoDate,
+  treatmentType: treatmentTypeSchema,
+  note: noteSchema,
+});
+
+export type TreatmentInput = z.infer<typeof treatmentInputSchema>;
+export type TreatmentDraft = z.input<typeof treatmentInputSchema>;
+
 export type InspectionInput = z.infer<typeof inspectionInputSchema>;
 export type HarvestInput = z.infer<typeof harvestInputSchema>;
 // What a caller may send: a note may be left out, and the schema then stores the empty note.

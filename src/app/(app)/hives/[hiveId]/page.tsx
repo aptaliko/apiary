@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { HiveTabs, type HiveSection } from '@/components/hives/hive-tabs';
 import { HarvestsTab } from '@/components/records/harvests-tab';
 import { InspectionsTab } from '@/components/records/inspections-tab';
+import { TreatmentsTab } from '@/components/records/treatments-tab';
 import { StatsTab } from '@/components/stats/stats-tab';
 import { Icon } from '@/components/ui/icon';
 import { t } from '@/i18n';
@@ -27,7 +28,7 @@ export default async function HivePage({
   const hive = await getHive(hiveId);
   if (!hive) notFound();
 
-  const active: HiveSection = tab === 'harvests' || tab === 'stats' ? tab : 'inspections';
+  const active: HiveSection = tab === 'harvests' || tab === 'treatments' || tab === 'stats' ? tab : 'inspections';
   return (
     <>
       <Link
@@ -52,6 +53,7 @@ export default async function HivePage({
       <HiveTabs hiveId={hive.id} active={active} />
       {active === 'inspections' ? <InspectionsTab hiveId={hive.id} /> : null}
       {active === 'harvests' ? <HarvestsTab hiveId={hive.id} /> : null}
+      {active === 'treatments' ? <TreatmentsTab hiveId={hive.id} /> : null}
       {active === 'stats' ? <StatsTab hiveId={hive.id} /> : null}
     </>
   );

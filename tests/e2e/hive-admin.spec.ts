@@ -25,7 +25,9 @@ test('warns that the records go too, then deletes the hive on the second tap', a
   await page.goto(`/hives/${hiveId}/edit`);
   await page.getByRole('button', { name: 'Διαγραφή μελισσιού' }).click();
 
-  await expect(page.getByText('Θα διαγραφούν και όλοι οι έλεγχοι και οι τρύγοι αυτού του μελισσιού.')).toBeVisible();
+  await expect(
+    page.getByText('Θα διαγραφούν και όλοι οι έλεγχοι, οι τρύγοι και οι θεραπείες αυτού του μελισσιού.'),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Επιβεβαίωση διαγραφής' }).click();
 
   await expect(page).toHaveURL(/\/$/);

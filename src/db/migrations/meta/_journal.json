@@ -15,6 +15,13 @@
       "when": 1798654518204,
       "tag": "0001_add_record_notes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798654846651,
+      "tag": "0002_add_treatments",
+      "breakpoints": true
     }
   ]
 }

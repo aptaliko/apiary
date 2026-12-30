@@ -13,7 +13,7 @@ export const el = {
   'hive.edit': 'Επεξεργασία μελισσιού',
   'hive.save': 'Αποθήκευση',
   'hive.delete': 'Διαγραφή μελισσιού',
-  'hive.deleteWarning': 'Θα διαγραφούν και όλοι οι έλεγχοι και οι τρύγοι αυτού του μελισσιού.',
+  'hive.deleteWarning': 'Θα διαγραφούν και όλοι οι έλεγχοι, οι τρύγοι και οι θεραπείες αυτού του μελισσιού.',
 
   'records.newInspection': 'Νέος έλεγχος',
   'records.editInspection': 'Επεξεργασία ελέγχου',
@@ -28,6 +28,11 @@ export const el = {
   'records.editHarvest': 'Επεξεργασία τρύγου',
   'records.kilograms': 'Κιλά',
   'records.note': 'Σημείωση',
+  'records.treatmentsTitle': 'Θεραπείες βαρρόα',
+  'records.newTreatment': 'Νέα θεραπεία',
+  'records.editTreatment': 'Επεξεργασία θεραπείας',
+  'records.treatmentType': 'Τύπος θεραπείας',
+  'hive.tabTreatments': 'Βαρρόα',
 
   'inspection.populationFrames': 'Πλαίσια πληθυσμού',
   'inspection.broodFrames': 'Πλαίσια γόνου',
@@ -78,4 +83,5 @@ export const el = {
   'validation.hiveNameLength': 'Το όνομα πρέπει να έχει από 1 έως 40 χαρακτήρες.',
   'validation.kilogramsRange': 'Τα κιλά πρέπει να είναι από 0 έως 200.',
   'validation.noteLength': 'Η σημείωση πρέπει να έχει έως 500 χαρακτήρες.',
+  'validation.treatmentTypeLength': 'Ο τύπος θεραπείας πρέπει να έχει από 1 έως 60 χαρακτήρες.',
 };

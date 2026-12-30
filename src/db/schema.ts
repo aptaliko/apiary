@@ -130,3 +130,24 @@ export const harvests = pgTable(
     index('harvests_hive_date_idx').on(t.hiveId, t.harvestedOn),
   ],
 );
+
+// A varroa treatment (θεραπεία βαρρόα) of one hive: a date, the treatment used, and an optional note.
+export const treatments = pgTable(
+  'treatments',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    hiveId: uuid('hive_id')
+      .notNull()
+      .references(() => hives.id, { onDelete: 'cascade' }),
+    treatedOn: date('treated_on', { mode: 'string' }).notNull(),
+    treatmentType: text('treatment_type').notNull(),
+    note: text('note').notNull().default(''),
+    createdAt: tstz('created_at').notNull().defaultNow(),
+    updatedAt: tstz('updated_at').notNull().defaultNow(),
+  },
+  (t) => [
+    check('treatments_type_length', sql`char_length(${t.treatmentType}) BETWEEN 1 AND 60`),
+    check('treatments_note_length', sql`char_length(${t.note}) <= 500`),
+    index('treatments_hive_date_idx').on(t.hiveId, t.treatedOn),
+  ],
+);

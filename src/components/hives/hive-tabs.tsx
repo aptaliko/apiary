@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { t } from '@/i18n';
 
-export type HiveSection = 'inspections' | 'harvests' | 'stats';
+export type HiveSection = 'inspections' | 'harvests' | 'treatments' | 'stats';
 
 // The sections of a hive, as tabs. They are links, so the open tab survives a refresh.
 export function HiveTabs({ hiveId, active }: { hiveId: string; active: HiveSection }) {
   const tabs = [
     { key: 'inspections', label: t('hive.tabInspections') },
     { key: 'harvests', label: t('hive.tabHarvests') },
+    { key: 'treatments', label: t('hive.tabTreatments') },
     { key: 'stats', label: t('hive.tabStats') },
   ] as const;
   return (
