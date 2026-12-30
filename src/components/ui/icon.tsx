@@ -20,6 +20,7 @@ const PATHS = {
   ],
   droplet: ['M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z'],
   chart: ['M3 3v18h18', 'M8 17v-6', 'M13 17V7', 'M18 17v-4'],
+  mic: ['M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z', 'M19 10v2a7 7 0 0 1-14 0v-2', 'M12 19v4', 'M8 23h8'],
 } as const;
 
 export type IconName = keyof typeof PATHS;

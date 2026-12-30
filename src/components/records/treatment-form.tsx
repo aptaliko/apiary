@@ -8,6 +8,8 @@ import { Field } from '@/components/ui/field';
 import { t } from '@/i18n';
 import type { TreatmentInput } from '@/domain/schemas';
 import { settle } from '@/lib/unexpected';
+import { DictateButton } from '@/components/records/dictate-button';
+import { appendDictation } from '@/lib/dictation';
 
 // A varroa treatment is a date, the treatment used, and an optional note. Save is guarded against a
 // double tap, as for the other records.
@@ -76,6 +78,9 @@ export function TreatmentForm({
           value={values.note}
           onChange={(event) => setValues({ ...values, note: event.target.value })}
           className="rounded-lg border border-line bg-surface px-4 py-3 text-lg"
+        />
+        <DictateButton
+          onSpoken={(text) => setValues((current) => ({ ...current, note: appendDictation(current.note, text) }))}
         />
       </Field>
       {message ? (

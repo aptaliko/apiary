@@ -9,6 +9,8 @@ import { Field } from '@/components/ui/field';
 import { t } from '@/i18n';
 import type { HarvestInput } from '@/domain/schemas';
 import { settle } from '@/lib/unexpected';
+import { DictateButton } from '@/components/records/dictate-button';
+import { appendDictation } from '@/lib/dictation';
 
 // A harvest is a date and whole kilograms. Save is guarded against a double tap, as for inspections.
 export function HarvestForm({
@@ -71,6 +73,9 @@ export function HarvestForm({
           value={values.note}
           onChange={(event) => setValues({ ...values, note: event.target.value })}
           className="rounded-lg border border-line bg-surface px-4 py-3 text-lg"
+        />
+        <DictateButton
+          onSpoken={(text) => setValues((current) => ({ ...current, note: appendDictation(current.note, text) }))}
         />
       </Field>
       {message ? (

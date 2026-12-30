@@ -12,10 +12,13 @@ export const hiveNameSchema = z
   .max(40, { error: 'validation.hiveNameLength' });
 
 // An optional note. Surrounding spaces are removed; an empty note is stored as the empty string.
+// The longest note a record may carry, in characters.
+export const NOTE_MAX = 500;
+
 export const noteSchema = z
   .string({ error: 'validation.required' })
   .trim()
-  .max(500, { error: 'validation.noteLength' })
+  .max(NOTE_MAX, { error: 'validation.noteLength' })
   .default('');
 
 const isoDate = z

@@ -9,6 +9,8 @@ import { NumberPicker } from '@/components/input/number-picker';
 import { t } from '@/i18n';
 import { INSPECTION_MAX, type InspectionInput } from '@/domain/schemas';
 import { settle } from '@/lib/unexpected';
+import { DictateButton } from '@/components/records/dictate-button';
+import { appendDictation } from '@/lib/dictation';
 
 const NUMBER_FIELDS = [
   { name: 'populationFrames', label: 'inspection.populationFrames' },
@@ -96,6 +98,9 @@ export function InspectionForm({
           value={values.note}
           onChange={(event) => setValues({ ...values, note: event.target.value })}
           className="rounded-lg border border-line bg-surface px-4 py-3 text-lg"
+        />
+        <DictateButton
+          onSpoken={(text) => setValues((current) => ({ ...current, note: appendDictation(current.note, text) }))}
         />
       </Field>
       {message ? (
