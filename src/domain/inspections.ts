@@ -17,6 +17,7 @@ const columns = {
   foodSupply: schema.inspections.foodSupply,
   emptyFrames: schema.inspections.emptyFrames,
   queenAge: schema.inspections.queenAge,
+  note: schema.inspections.note,
 };
 
 // The inspections of one hive, the newest first. An unknown hive has none.

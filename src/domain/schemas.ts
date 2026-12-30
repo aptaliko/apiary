@@ -11,6 +11,13 @@ export const hiveNameSchema = z
   .min(1, { error: 'validation.hiveNameLength' })
   .max(40, { error: 'validation.hiveNameLength' });
 
+// An optional note. Surrounding spaces are removed; an empty note is stored as the empty string.
+export const noteSchema = z
+  .string({ error: 'validation.required' })
+  .trim()
+  .max(500, { error: 'validation.noteLength' })
+  .default('');
+
 const isoDate = z
   .string({ error: 'validation.dateInvalid' })
   .regex(/^\d{4}-\d{2}-\d{2}$/, { error: 'validation.dateInvalid' })
@@ -30,6 +37,7 @@ export const inspectionInputSchema = z.object({
   foodSupply: count,
   emptyFrames: count,
   queenAge: count,
+  note: noteSchema,
 });
 
 export const harvestInputSchema = z.object({
@@ -39,10 +47,14 @@ export const harvestInputSchema = z.object({
     .int({ error: 'validation.kilogramsRange' })
     .min(0, { error: 'validation.kilogramsRange' })
     .max(200, { error: 'validation.kilogramsRange' }),
+  note: noteSchema,
 });
 
 export type InspectionInput = z.infer<typeof inspectionInputSchema>;
 export type HarvestInput = z.infer<typeof harvestInputSchema>;
+// What a caller may send: a note may be left out, and the schema then stores the empty note.
+export type InspectionDraft = z.input<typeof inspectionInputSchema>;
+export type HarvestDraft = z.input<typeof harvestInputSchema>;
 
 // Parses `input` with `schema`, or throws a ValidationError for the first failing field.
 // `field` names the field when the input is a bare value rather than an object.

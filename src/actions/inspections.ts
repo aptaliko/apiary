@@ -3,16 +3,16 @@
 import { run } from '@/actions/run';
 import type { ActionResult } from '@/lib/action-result';
 import { createInspection, deleteInspection, type Inspection, updateInspection } from '@/domain/inspections';
-import type { InspectionInput } from '@/domain/schemas';
+import type { InspectionDraft } from '@/domain/schemas';
 
 export async function createInspectionAction(
   hiveId: string,
-  input: InspectionInput,
+  input: InspectionDraft,
 ): Promise<ActionResult<Inspection>> {
   return run('createInspectionAction', () => createInspection(hiveId, input));
 }
 
-export async function updateInspectionAction(id: string, input: InspectionInput): Promise<ActionResult<Inspection>> {
+export async function updateInspectionAction(id: string, input: InspectionDraft): Promise<ActionResult<Inspection>> {
   return run('updateInspectionAction', () => updateInspection(id, input));
 }
 

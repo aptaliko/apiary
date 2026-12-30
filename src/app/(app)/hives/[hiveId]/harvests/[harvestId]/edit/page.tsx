@@ -19,7 +19,7 @@ export default async function EditHarvestPage({ params }: { params: Promise<{ hi
         hiveId={hiveId}
         today={athensToday()}
         harvestId={harvest.id}
-        initial={{ harvestedOn: harvest.harvestedOn, kilograms: harvest.kilograms }}
+        initial={{ harvestedOn: harvest.harvestedOn, kilograms: harvest.kilograms, note: harvest.note }}
       />
     </>
   );

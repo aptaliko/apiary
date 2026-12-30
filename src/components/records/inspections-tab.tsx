@@ -44,6 +44,7 @@ export async function InspectionsTab({ hiveId }: { hiveId: string }) {
                 <dt>{t('inspection.queenAge')}</dt>
                 <dd className="font-semibold tabular-nums">{inspection.queenAge}</dd>
               </dl>
+              {inspection.note ? <p className="mt-3 whitespace-pre-line text-base">{inspection.note}</p> : null}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <Link
                   href={`/hives/${hiveId}/inspections/${inspection.id}/edit`}

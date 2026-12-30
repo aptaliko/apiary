@@ -44,3 +44,17 @@ describe('harvest kilograms', () => {
     expect(await listHarvests(hiveId)).toHaveLength(0);
   });
 });
+
+describe('harvest note', () => {
+  it('stores the note, trims it, and refuses one of 501 characters', async () => {
+    const hiveId = await insertHive();
+    await createHarvest(hiveId, { harvestedOn: '2026-08-01', kilograms: 9, note: '  πρώτο μέλι  ' });
+    expect((await listHarvests(hiveId))[0].note).toBe('πρώτο μέλι');
+    const error = await createHarvest(hiveId, {
+      harvestedOn: '2026-08-02',
+      kilograms: 9,
+      note: 'α'.repeat(501),
+    }).catch((err: unknown) => err);
+    expect(error).toMatchObject({ field: 'note', messageKey: 'validation.noteLength' });
+  });
+});

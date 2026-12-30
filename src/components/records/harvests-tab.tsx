@@ -35,6 +35,7 @@ export async function HarvestsTab({ hiveId }: { hiveId: string }) {
               <p className="mt-1 text-2xl font-bold tabular-nums">
                 {harvest.kilograms} {t('records.kilogramsShort')}
               </p>
+              {harvest.note ? <p className="mt-2 whitespace-pre-line text-base">{harvest.note}</p> : null}
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <Link
                   href={`/hives/${hiveId}/harvests/${harvest.id}/edit`}

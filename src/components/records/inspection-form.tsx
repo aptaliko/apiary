@@ -24,6 +24,7 @@ const EMPTY: Omit<InspectionInput, 'inspectedOn'> = {
   foodSupply: 0,
   emptyFrames: 0,
   queenAge: 0,
+  note: '',
 };
 
 // A new inspection starts with today's date and every number at 0. An edited one starts with its
@@ -87,6 +88,16 @@ export function InspectionForm({
           onChange={(value) => setValues({ ...values, [field.name]: value })}
         />
       ))}
+      <Field id="note" label={t('records.note')}>
+        <textarea
+          id="note"
+          name="note"
+          rows={3}
+          value={values.note}
+          onChange={(event) => setValues({ ...values, note: event.target.value })}
+          className="rounded-lg border border-line bg-surface px-4 py-3 text-lg"
+        />
+      </Field>
       {message ? (
         <p role="alert" className="text-danger">
           {message}

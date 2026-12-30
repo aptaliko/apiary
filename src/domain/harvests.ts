@@ -13,6 +13,7 @@ const columns = {
   hiveId: schema.harvests.hiveId,
   harvestedOn: schema.harvests.harvestedOn,
   kilograms: schema.harvests.kilograms,
+  note: schema.harvests.note,
 };
 
 // The harvests of one hive, the newest first. An unknown hive has none.

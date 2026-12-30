@@ -27,6 +27,7 @@ export const el = {
   'records.newHarvest': 'Νέος τρύγος',
   'records.editHarvest': 'Επεξεργασία τρύγου',
   'records.kilograms': 'Κιλά',
+  'records.note': 'Σημείωση',
 
   'inspection.populationFrames': 'Πλαίσια πληθυσμού',
   'inspection.broodFrames': 'Πλαίσια γόνου',
@@ -76,4 +77,5 @@ export const el = {
   'validation.numberRange': 'Ο αριθμός πρέπει να είναι από {min} έως {max}.',
   'validation.hiveNameLength': 'Το όνομα πρέπει να έχει από 1 έως 40 χαρακτήρες.',
   'validation.kilogramsRange': 'Τα κιλά πρέπει να είναι από 0 έως 200.',
+  'validation.noteLength': 'Η σημείωση πρέπει να έχει έως 500 χαρακτήρες.',
 };

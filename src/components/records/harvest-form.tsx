@@ -23,7 +23,7 @@ export function HarvestForm({
   harvestId?: string;
 }) {
   const router = useRouter();
-  const [values, setValues] = useState<HarvestInput>(initial ?? { harvestedOn: today, kilograms: 0 });
+  const [values, setValues] = useState<HarvestInput>(initial ?? { harvestedOn: today, kilograms: 0, note: '' });
   const [message, setMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const inFlight = useRef(false);
@@ -63,6 +63,16 @@ export function HarvestForm({
         value={values.kilograms}
         onChange={(kilograms) => setValues({ ...values, kilograms })}
       />
+      <Field id="note" label={t('records.note')}>
+        <textarea
+          id="note"
+          name="note"
+          rows={3}
+          value={values.note}
+          onChange={(event) => setValues({ ...values, note: event.target.value })}
+          className="rounded-lg border border-line bg-surface px-4 py-3 text-lg"
+        />
+      </Field>
       {message ? (
         <p role="alert" className="text-danger">
           {message}

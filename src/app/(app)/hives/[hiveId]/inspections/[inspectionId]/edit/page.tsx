@@ -30,6 +30,7 @@ export default async function EditInspectionPage({
           foodSupply: inspection.foodSupply,
           emptyFrames: inspection.emptyFrames,
           queenAge: inspection.queenAge,
+          note: inspection.note,
         }}
       />
     </>

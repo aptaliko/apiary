@@ -61,3 +61,26 @@ describe('inspection numbers', () => {
     expect(await listInspections(hiveId)).toHaveLength(0);
   });
 });
+
+describe('inspection note', () => {
+  it('stores the note with the inspection', async () => {
+    const hiveId = await insertHive();
+    await createInspection(hiveId, { ...VALID, note: 'Βασίλισσα ήρεμη, πολλά αυγά' });
+    expect((await listInspections(hiveId))[0].note).toBe('Βασίλισσα ήρεμη, πολλά αυγά');
+  });
+
+  it('trims the note and accepts an empty one', async () => {
+    const hiveId = await insertHive();
+    await createInspection(hiveId, { ...VALID, note: '   κάτι   ' });
+    await createInspection(hiveId, { ...VALID, inspectedOn: '2026-06-02', note: '' });
+    const notes = (await listInspections(hiveId)).map((row) => row.note);
+    expect(notes).toEqual(['', 'κάτι']);
+  });
+
+  it('accepts a note of 500 characters and refuses 501', async () => {
+    const hiveId = await insertHive();
+    await createInspection(hiveId, { ...VALID, note: 'α'.repeat(500) });
+    const error = await createInspection(hiveId, { ...VALID, note: 'α'.repeat(501) }).catch((err: unknown) => err);
+    expect(error).toMatchObject({ field: 'note', messageKey: 'validation.noteLength' });
+  });
+});
