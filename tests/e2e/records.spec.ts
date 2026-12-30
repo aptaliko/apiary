@@ -2,12 +2,13 @@ import { expect, test, type Page } from '@playwright/test';
 import { insertHive } from '../helpers/db';
 import { resetRecords, signInWithCookie } from '../helpers/e2e-owner';
 
+// Each number's buttons run from 0 to its own largest value.
 const INSPECTION_GROUPS = [
-  'Πλαίσια πληθυσμού',
-  'Πλαίσια γόνου',
-  'Επάρκεια τροφών',
-  'Άχτιστα τελάρα',
-  'Ηλικία βασίλισσας',
+  { label: 'Πλαίσια πληθυσμού', buttons: 21 },
+  { label: 'Πλαίσια γόνου', buttons: 21 },
+  { label: 'Επάρκεια τροφών', buttons: 11 },
+  { label: 'Άχτιστα τελάρα', buttons: 6 },
+  { label: 'Ηλικία βασίλισσας', buttons: 6 },
 ];
 const MIN_TARGET = 48;
 
@@ -40,9 +41,9 @@ test('a double tap on Save adds one harvest', async ({ page }) => {
 
 test('every number button on the inspection form is at least 48 by 48 pixels', async ({ page }) => {
   await page.goto(`/hives/${hiveId}/inspections/new`);
-  for (const label of INSPECTION_GROUPS) {
+  for (const { label, buttons: count } of INSPECTION_GROUPS) {
     const buttons = page.getByRole('group', { name: label }).getByRole('button');
-    await expect(buttons).toHaveCount(21);
+    await expect(buttons).toHaveCount(count);
     for (const button of await buttons.all()) {
       const box = await button.boundingBox();
       expect(box, label).not.toBeNull();

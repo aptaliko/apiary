@@ -22,20 +22,28 @@ afterAll(async () => {
 });
 
 describe('inspection numbers', () => {
-  const fields = ['populationFrames', 'broodFrames', 'foodSupply', 'emptyFrames', 'queenAge'] as const;
+  // The largest value each count may take: frames 0 to 20, food supply 0 to 10, empty frames and the
+  // queen's age 0 to 5 (years).
+  const limits = {
+    populationFrames: 20,
+    broodFrames: 20,
+    foodSupply: 10,
+    emptyFrames: 5,
+    queenAge: 5,
+  } as const;
 
-  for (const field of fields) {
-    it(`refuses ${field} of 21 on that field`, async () => {
+  for (const [field, max] of Object.entries(limits) as [keyof typeof limits, number][]) {
+    it(`refuses ${field} above ${max} on that field`, async () => {
       const hiveId = await insertHive();
-      const error = await createInspection(hiveId, { ...VALID, [field]: 21 }).catch((err: unknown) => err);
+      const error = await createInspection(hiveId, { ...VALID, [field]: max + 1 }).catch((err: unknown) => err);
       expect(error).toBeInstanceOf(ValidationError);
       expect(error).toMatchObject({ field, messageKey: 'validation.numberRange' });
     });
 
-    it(`accepts ${field} of 0 and of 20`, async () => {
+    it(`accepts ${field} of 0 and of ${max}`, async () => {
       const hiveId = await insertHive();
       await createInspection(hiveId, { ...VALID, [field]: 0 });
-      await createInspection(hiveId, { ...VALID, [field]: 20 });
+      await createInspection(hiveId, { ...VALID, [field]: max });
       expect(await listInspections(hiveId)).toHaveLength(2);
     });
   }

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Field } from '@/components/ui/field';
 import { NumberPicker } from '@/components/input/number-picker';
 import { t } from '@/i18n';
-import type { InspectionInput } from '@/domain/schemas';
+import { INSPECTION_MAX, type InspectionInput } from '@/domain/schemas';
 import { settle } from '@/lib/unexpected';
 
 const NUMBER_FIELDS = [
@@ -83,7 +83,7 @@ export function InspectionForm({
           label={t(field.label)}
           name={field.name}
           min={0}
-          max={20}
+          max={INSPECTION_MAX[field.name]}
           value={values[field.name]}
           onChange={(value) => setValues({ ...values, [field.name]: value })}
         />

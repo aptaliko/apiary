@@ -23,20 +23,31 @@ const isoDate = z
   .regex(/^\d{4}-\d{2}-\d{2}$/, { error: 'validation.dateInvalid' })
   .refine(isRealDate, { error: 'validation.dateInvalid' });
 
-// A count shown as a button from 0 to 20. Whole numbers only.
-const count = z
-  .number({ error: 'validation.required' })
-  .int({ error: 'validation.numberRange' })
-  .min(0, { error: 'validation.numberRange' })
-  .max(20, { error: 'validation.numberRange' });
+// The largest value of each inspection count: frames 0 to 20, food supply 0 to 10, empty frames and the
+// queen's age (in years) 0 to 5.
+export const INSPECTION_MAX = {
+  populationFrames: 20,
+  broodFrames: 20,
+  foodSupply: 10,
+  emptyFrames: 5,
+  queenAge: 5,
+} as const;
+
+// A count shown as a button from 0 to `max`. Whole numbers only.
+const count = (max: number) =>
+  z
+    .number({ error: 'validation.required' })
+    .int({ error: 'validation.numberRange' })
+    .min(0, { error: 'validation.numberRange' })
+    .max(max, { error: 'validation.numberRange' });
 
 export const inspectionInputSchema = z.object({
   inspectedOn: isoDate,
-  populationFrames: count,
-  broodFrames: count,
-  foodSupply: count,
-  emptyFrames: count,
-  queenAge: count,
+  populationFrames: count(INSPECTION_MAX.populationFrames),
+  broodFrames: count(INSPECTION_MAX.broodFrames),
+  foodSupply: count(INSPECTION_MAX.foodSupply),
+  emptyFrames: count(INSPECTION_MAX.emptyFrames),
+  queenAge: count(INSPECTION_MAX.queenAge),
   note: noteSchema,
 });
 
@@ -80,7 +91,8 @@ export function parseOrThrow<S extends z.ZodType>(schema: S, input: unknown, fie
   const issue = result.error.issues[0];
   const failing = String(issue.path[0] ?? field);
   const key = issue.message as MessageKey;
-  const vars = key === 'validation.numberRange' ? { min: 0, max: 20 } : undefined;
+  const max = (INSPECTION_MAX as Record<string, number>)[failing] ?? 20;
+  const vars = key === 'validation.numberRange' ? { min: 0, max } : undefined;
   throw new ValidationError(failing, key, vars);
 }
 

@@ -103,9 +103,9 @@ export const inspections = pgTable(
     check('inspections_note_length', sql`char_length(${t.note}) <= 500`),
     check('inspections_population_range', sql`${t.populationFrames} BETWEEN 0 AND 20`),
     check('inspections_brood_range', sql`${t.broodFrames} BETWEEN 0 AND 20`),
-    check('inspections_food_range', sql`${t.foodSupply} BETWEEN 0 AND 20`),
-    check('inspections_empty_range', sql`${t.emptyFrames} BETWEEN 0 AND 20`),
-    check('inspections_queen_age_range', sql`${t.queenAge} BETWEEN 0 AND 20`),
+    check('inspections_food_range', sql`${t.foodSupply} BETWEEN 0 AND 10`),
+    check('inspections_empty_range', sql`${t.emptyFrames} BETWEEN 0 AND 5`),
+    check('inspections_queen_age_range', sql`${t.queenAge} BETWEEN 0 AND 5`),
     index('inspections_hive_date_idx').on(t.hiveId, t.inspectedOn),
   ],
 );

@@ -4,9 +4,10 @@ import { listInspections } from '@/domain/inspections';
 import { type MessageKey, t } from '@/i18n';
 import { sortByDay } from '@/lib/chart-scale';
 import { formatDay } from '@/lib/format-date';
+import { INSPECTION_MAX } from '@/domain/schemas';
 
 // The hive's numbers over time, for checking at home: one chart per measure, oldest on the left, and
-// the same values in a table underneath. Inspection numbers are 0–20 everywhere, so they share one scale.
+// the same values in a table underneath. Each inspection number's chart runs up to that number's own largest value.
 const INSPECTION_METRICS = [
   { key: 'populationFrames', label: 'inspection.populationFrames' },
   { key: 'broodFrames', label: 'inspection.broodFrames' },
@@ -43,7 +44,7 @@ export async function StatsTab({ hiveId }: { hiveId: string }) {
                   title={t(metric.label)}
                   points={points(metric.key)}
                   kind="line"
-                  fixedTop={20}
+                  fixedTop={INSPECTION_MAX[metric.key]}
                 />
               ))}
             </div>

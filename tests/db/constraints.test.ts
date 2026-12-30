@@ -39,15 +39,15 @@ describe('inspection number ranges', () => {
     await expect(testDb.insert(schema.inspections).values(inspection(hiveId, { broodFrames: -1 }))).rejects.toThrow();
   });
 
-  it('accepts 0 and 20 for every number', async () => {
+  it('accepts the largest value of every number, and 0', async () => {
     const hiveId = await insertHive();
     await testDb.insert(schema.inspections).values(
       inspection(hiveId, {
-        populationFrames: 0,
-        broodFrames: 20,
-        foodSupply: 0,
-        emptyFrames: 20,
-        queenAge: 0,
+        populationFrames: 20,
+        broodFrames: 0,
+        foodSupply: 10,
+        emptyFrames: 0,
+        queenAge: 5,
       }),
     );
     const rows = await testDb.select().from(schema.inspections);
