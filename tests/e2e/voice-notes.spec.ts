@@ -12,6 +12,7 @@ const fakeRecognizer = () => {
     continuous = false;
     interimResults = false;
     onresult: ((event: unknown) => void) | null = null;
+    onstart: (() => void) | null = null;
     onend: (() => void) | null = null;
     onerror: ((event: unknown) => void) | null = null;
     start() {
@@ -40,6 +41,8 @@ test('dictating into the note adds the spoken Greek words to the note field', as
   await page.getByLabel('Σημείωση').fill('Πρώτο μέλι');
 
   await page.getByRole('button', { name: 'Υπαγόρευση' }).click();
+  await expect(page.getByText('Ακούω…')).toHaveCount(0);
+  await page.evaluate(() => (window as unknown as { __fake: { onstart: () => void } }).__fake.onstart());
   await expect(page.getByText('Ακούω…')).toBeVisible();
   const language = await page.evaluate(() => (window as unknown as { __fake: { lang: string } }).__fake.lang);
   expect(language).toBe('el-GR');
@@ -52,6 +55,36 @@ test('dictating into the note adds the spoken Greek words to the note field', as
     });
   });
   await expect(page.getByLabel('Σημείωση')).toHaveValue('Πρώτο μέλι πολλά αυγά');
+});
+
+test('a microphone error ends listening even when the browser sends no end event', async ({ page }) => {
+  await page.addInitScript(fakeRecognizer);
+  await page.goto(`/hives/${hiveId}/treatments/new`);
+
+  await page.getByRole('button', { name: 'Υπαγόρευση' }).click();
+  await page.evaluate(() => {
+    const fake = (window as unknown as { __fake: { onstart: () => void; onerror: (e: unknown) => void } }).__fake;
+    fake.onstart();
+    fake.onerror({ error: 'not-allowed' });
+  });
+
+  await expect(page.getByRole('alert').filter({ hasText: 'Η υπαγόρευση δεν λειτούργησε' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Υπαγόρευση' })).toBeVisible();
+  await expect(page.getByText('Ακούω…')).toHaveCount(0);
+});
+
+test('a request that is refused before listening starts does not show listening', async ({ page }) => {
+  await page.addInitScript(fakeRecognizer);
+  await page.goto(`/hives/${hiveId}/treatments/new`);
+
+  await page.getByRole('button', { name: 'Υπαγόρευση' }).click();
+  await page.evaluate(() => {
+    (window as unknown as { __fake: { onerror: (e: unknown) => void } }).__fake.onerror({ error: 'not-allowed' });
+  });
+
+  await expect(page.getByRole('alert').filter({ hasText: 'Η υπαγόρευση δεν λειτούργησε' })).toBeVisible();
+  await expect(page.getByText('Ακούω…')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Υπαγόρευση' })).toBeVisible();
 });
 
 test('the dictation button is not shown when the browser cannot recognize speech', async ({ page }) => {

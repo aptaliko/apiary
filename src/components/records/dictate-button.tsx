@@ -36,16 +36,22 @@ export function DictateButton({ onSpoken }: { onSpoken: (text: string) => void }
         if (result.isFinal) onSpoken(result[0].transcript);
       }
     };
-    instance.onerror = (event) => {
-      if (event.error !== 'no-speech' && event.error !== 'aborted') setFailed(true);
-    };
-    instance.onend = () => {
+    // Listening is shown only once the browser reports that it has started, so a refused microphone
+    // request never looks like listening. An error ends the session here, because some browsers send
+    // no end event after one.
+    const finish = () => {
+      if (recognizer.current !== instance) return;
       recognizer.current = null;
       setListening(false);
     };
+    instance.onstart = () => setListening(true);
+    instance.onerror = (event) => {
+      if (event.error !== 'no-speech' && event.error !== 'aborted') setFailed(true);
+      finish();
+    };
+    instance.onend = finish;
     recognizer.current = instance;
     setFailed(false);
-    setListening(true);
     instance.start();
   }
 
@@ -53,7 +59,7 @@ export function DictateButton({ onSpoken }: { onSpoken: (text: string) => void }
     <div className="flex flex-wrap items-center gap-3">
       <button
         type="button"
-        onClick={() => (listening ? recognizer.current?.stop() : start())}
+        onClick={() => (recognizer.current ? recognizer.current.stop() : start())}
         className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-line bg-surface px-4 text-lg font-semibold text-ink"
       >
         <Icon name="mic" className="size-6" />
